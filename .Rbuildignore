@@ -4,3 +4,6 @@
 ^\.github$
 ^codecov\.yml$
 ^analysis$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$

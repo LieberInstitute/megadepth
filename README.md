@@ -322,7 +322,7 @@ By contributing to this project, you agree to abide by its terms.
   [codecov](https://codecov.io/gh) and
   *[covr](https://CRAN.R-project.org/package=covr)*.
 - The [documentation
-  website](http://LieberInstitute.github.io/megadepth) is automatically
+  website](https://research.libd.org/megadepth/) is automatically
   updated thanks to
   *[pkgdown](https://CRAN.R-project.org/package=pkgdown)*.
 - The code is styled automatically thanks to
