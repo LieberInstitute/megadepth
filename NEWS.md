@@ -1,3 +1,10 @@
+# megadepth 1.24.3
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* Leonardo Collado-Torres (@lcolladotor) is now the maintainer of `megadepth`.
+Thank you David Zhang (@dzhang32) for creating and maintaining `megadepth`!
+
 # megadepth 1.24.2
 
 BUG FIXES

@@ -1,18 +1,18 @@
 Package: megadepth
 Title: megadepth: BigWig and BAM related utilities
-Version: 1.24.2
+Version: 1.24.3
 Date: 2026-12-15
 Authors@R: 
     c(
     person(
-        "Leonardo", "Collado-Torres", role = c("aut"), 
+        "Leonardo", "Collado-Torres", role = c("aut", "cre"), 
         email = "lcolladotor@gmail.com",
         comment = c(ORCID = "0000-0003-2140-308X")
     ),
     person(
         given = "David",
         family = "Zhang",
-        role = c("aut", "cre"),
+        role = c("aut"),
         email = "david.zhang.12@ucl.ac.uk",
         comment = c(ORCID = "0000-0003-2382-8460")
     ))
