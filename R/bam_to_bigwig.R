@@ -19,6 +19,8 @@
 #'   overlapping ends of paired ends reads twice.
 #' @param overwrite A `logical(1)` specifying whether to overwrite the output
 #' file(s), if they exist already.
+#' @param verbose A `logical(1)` specifying whether to show the progress
+#' messages that Megadepth prints while it runs. Set it to `FALSE` to hide them.
 #'
 #' @return A `character()` with the path to the output files(s).
 #' @export
@@ -59,7 +61,8 @@ bam_to_bigwig <- function(
         prefix = file.path(tempdir(), basename(bam_file)),
         min_unique_qual = FALSE,
         double_count = FALSE,
-        overwrite = FALSE) {
+        overwrite = FALSE,
+        verbose = TRUE) {
     if (xfun::is_windows()) {
         cli::cli_warn(c(
             "Megadepth currently does not support creating bigWig files on Windows.",
@@ -82,7 +85,8 @@ bam_to_bigwig <- function(
             "bigwig" = TRUE,
             "min-unique-qual" = min_unique_qual,
             "double-count" = double_count
-        )
+        ),
+        verbose = verbose
     )
 
     ## Find the prefix files

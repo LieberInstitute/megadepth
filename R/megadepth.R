@@ -60,7 +60,15 @@ megadepth_shell <- function(input = ".", ...) {
     megadepth_cmd(c(input, flags), stdout = TRUE)
 }
 
-megadepth_shell2 <- function(input, theArgs) {
+megadepth_shell2 <- function(input, theArgs, verbose = TRUE,
+        call = rlang::caller_env()) {
+    if (!rlang::is_bool(verbose)) {
+        cli::cli_abort(
+            "{.arg verbose} must be {.code TRUE} or {.code FALSE}.",
+            call = call
+        )
+    }
+
     # prepare list for conversion to vector
     # Convert the list to a flag vector
     flags <- cmd_list_to_flags(cmd_list_interp(theArgs),
@@ -69,5 +77,11 @@ megadepth_shell2 <- function(input, theArgs) {
 
     # Run ls shell command
     # system2(find_megadepth(), c(input, flags), stdout = TRUE)
-    megadepth_cmd(c(input, flags), stdout = TRUE)
+    # Megadepth prints its progress messages to the standard error, which
+    # we only show when verbose = TRUE
+    megadepth_cmd(
+        c(input, flags),
+        stdout = TRUE,
+        stderr = if (verbose) "" else FALSE
+    )
 }

@@ -8,7 +8,8 @@ get_coverage(
   bigwig_file,
   op = c("sum", "mean", "max", "min"),
   annotation,
-  prefix = file.path(tempdir(), "bw.mean")
+  prefix = file.path(tempdir(), "bw.mean"),
+  verbose = TRUE
 )
 }
 \arguments{
@@ -24,6 +25,9 @@ coordinates you are interested in.}
 function creates a file called \code{prefix.annotation.tsv} that can be read
 again later with \code{read_coverage()}. By default the file is created in
 the \code{tempdir()} and will be deleted after you close your R session.}
+
+\item{verbose}{A \code{logical(1)} specifying whether to show the progress
+messages that Megadepth prints while it runs. Set it to \code{FALSE} to hide them.}
 }
 \value{
 A \link[GenomicRanges:GRanges-class]{GRanges-class} object with the

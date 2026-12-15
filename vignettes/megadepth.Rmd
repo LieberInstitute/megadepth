@@ -159,6 +159,19 @@ bw_cov
 
 `get_coverage()` returns an object that is familiar to `r Biocpkg("GenomicRanges")` users, that is, a `GRanges` object that can be used with other Bioconductor software packages `r Citep(bib[["bioconductor2015"]])`.
 
+While it runs, [Megadepth](https://github.com/ChristopherWilks/megadepth) prints some progress messages. These come from the Megadepth program and not from R, so `suppressMessages()` does not hide them. Instead, use `verbose = FALSE` with `get_coverage()`, `bam_to_bigwig()`, or `bam_to_junctions()` to hide them.
+
+```{r "example_quiet"}
+## Compute the coverage without the Megadepth progress messages
+bw_cov_quiet <- get_coverage(
+    example_bw,
+    op = "mean",
+    annotation = annotation_file,
+    verbose = FALSE
+)
+identical(bw_cov, bw_cov_quiet)
+```
+
 This example is just the tip of the iceberg, as [Megadepth](https://github.com/ChristopherWilks/megadepth) and thus `r Biocpkg("megadepth")` can do a lot of useful processing operations on BAM and bigWig files.
 
 # Users guide

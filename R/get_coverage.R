@@ -16,6 +16,8 @@
 #' function creates a file called `prefix.annotation.tsv` that can be read
 #' again later with `read_coverage()`. By default the file is created in
 #' the `tempdir()` and will be deleted after you close your R session.
+#' @param verbose A `logical(1)` specifying whether to show the progress
+#' messages that Megadepth prints while it runs. Set it to `FALSE` to hide them.
 #'
 #' @return A [GRanges-class][GenomicRanges::GRanges-class] object with the
 #' coverage summarization across the annotation ranges.
@@ -77,7 +79,8 @@ get_coverage <-
         bigwig_file,
         op = c("sum", "mean", "max", "min"),
         annotation,
-        prefix = file.path(tempdir(), "bw.mean")) {
+        prefix = file.path(tempdir(), "bw.mean"),
+        verbose = TRUE) {
         megadepth_shell2(
             bigwig_file,
             list(
@@ -85,7 +88,8 @@ get_coverage <-
                 "annotation" = annotation,
                 "prefix" = prefix,
                 "no-annotation-stdout" = TRUE
-            )
+            ),
+            verbose = verbose
         )
         read_coverage(paste0(prefix, ".annotation.tsv"))
     }

@@ -1,3 +1,14 @@
+# megadepth 1.25.4
+
+NEW FEATURES
+
+* `get_coverage()`, `bam_to_bigwig()`, and `bam_to_junctions()` gained the
+`verbose` argument. Use `verbose = FALSE` to hide the progress messages that
+Megadepth prints while it runs. These messages come from the Megadepth program
+and not from R, so `suppressMessages()` cannot hide them. This addresses
+<https://github.com/LieberInstitute/megadepth/issues/2> opened by
+@doliv071.
+
 # megadepth 1.25.3
 
 BUG FIXES

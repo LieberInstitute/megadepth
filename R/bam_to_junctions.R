@@ -53,7 +53,8 @@ bam_to_junctions <- function(
         long_reads = FALSE,
         filter_in = 65535,
         filter_out = 260,
-        overwrite = FALSE) {
+        overwrite = FALSE,
+        verbose = TRUE) {
     expected_ext <- c("all_jxs.tsv", "jxs.tsv")
     if (!overwrite) prefix_exists(prefix, expected_ext)
 
@@ -66,7 +67,8 @@ bam_to_junctions <- function(
             "long-reads" = long_reads,
             "filter-in" = filter_in,
             "filter-out" = filter_out
-        )
+        ),
+        verbose = verbose
     )
 
     ## Find the prefix files

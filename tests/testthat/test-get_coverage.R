@@ -28,3 +28,29 @@ test_that("test bigwig2mean", {
         )
     )
 })
+
+test_that("get_coverage() can hide the Megadepth progress messages", {
+    bw_cov <- get_coverage(
+        pkg_file("tests", "test.bam.all.bw"),
+        op = "mean",
+        annotation = pkg_file("tests", "testbw2.bed"),
+        prefix = file.path(tempdir(), "bw2.mean.verbose")
+    )
+    bw_cov_quiet <- get_coverage(
+        pkg_file("tests", "test.bam.all.bw"),
+        op = "mean",
+        annotation = pkg_file("tests", "testbw2.bed"),
+        prefix = file.path(tempdir(), "bw2.mean.quiet"),
+        verbose = FALSE
+    )
+    expect_equal(bw_cov_quiet, bw_cov)
+    expect_error(
+        get_coverage(
+            pkg_file("tests", "test.bam.all.bw"),
+            op = "mean",
+            annotation = pkg_file("tests", "testbw2.bed"),
+            verbose = "no"
+        ),
+        "must be `TRUE` or `FALSE`"
+    )
+})

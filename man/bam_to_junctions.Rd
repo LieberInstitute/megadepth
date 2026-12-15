@@ -12,7 +12,8 @@ bam_to_junctions(
   long_reads = FALSE,
   filter_in = 65535,
   filter_out = 260,
-  overwrite = FALSE
+  overwrite = FALSE,
+  verbose = TRUE
 )
 }
 \arguments{
@@ -44,6 +45,9 @@ how to apply this parameter.}
 
 \item{overwrite}{A \code{logical(1)} specifying whether to overwrite the output
 file(s), if they exist already.}
+
+\item{verbose}{A \code{logical(1)} specifying whether to show the progress
+messages that Megadepth prints while it runs. Set it to \code{FALSE} to hide them.}
 }
 \value{
 A \code{character(1)} with the path to the output junction tsv file.

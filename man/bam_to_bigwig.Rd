@@ -9,7 +9,8 @@ bam_to_bigwig(
   prefix = file.path(tempdir(), basename(bam_file)),
   min_unique_qual = FALSE,
   double_count = FALSE,
-  overwrite = FALSE
+  overwrite = FALSE,
+  verbose = TRUE
 )
 }
 \arguments{
@@ -30,6 +31,9 @@ overlapping ends of paired ends reads twice.}
 
 \item{overwrite}{A \code{logical(1)} specifying whether to overwrite the output
 file(s), if they exist already.}
+
+\item{verbose}{A \code{logical(1)} specifying whether to show the progress
+messages that Megadepth prints while it runs. Set it to \code{FALSE} to hide them.}
 }
 \value{
 A \code{character()} with the path to the output files(s).
