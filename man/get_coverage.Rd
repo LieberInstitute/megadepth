@@ -74,16 +74,17 @@ if (!xfun::is_windows()) {
         verbose = FALSE
     )
 
-    ## Summarize the base-pair coverage data.
+    ## Summarize the base-pair coverage data. Each element of regionCov is
+    ## a data.frame with one column per sample, so we use the first column.
     ## Note that we have to round the mean to make them comparable.
     testthat::expect_equivalent(
-        round(sapply(regionCov[c(1, 3:4, 2)], function(x) mean(x$value)), 2),
+        round(sapply(regionCov[c(1, 3:4, 2)], function(x) mean(x[[1]])), 2),
         bw_cov$score,
     )
 
     ## If we compute the sum, there's no need to round
     testthat::expect_equivalent(
-        sapply(regionCov[c(1, 3:4, 2)], function(x) sum(x$value)),
+        sapply(regionCov[c(1, 3:4, 2)], function(x) sum(x[[1]])),
         get_coverage(example_bw, op = "sum", annotation = annotation_file)$score,
     )
 }
