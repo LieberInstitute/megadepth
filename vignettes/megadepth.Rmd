@@ -260,6 +260,24 @@ testthat::expect_equivalent(
 )
 ```
 
+## Load base-pair coverage data into R
+
+`r Biocpkg('megadepth')` does not have a function for loading the base-pair coverage data from a BigWig file into R. Instead, `get_coverage()` returns one summary value per region, which is what [Megadepth](https://github.com/ChristopherWilks/megadepth) is designed for and fast at. If you need the base-pair coverage values, you can use `rtracklayer::import.bw()`, for example with the `which` argument to only load the data for your regions of interest. Note that `r Biocpkg("rtracklayer")` does not support BigWig files on Windows.
+
+```{r "import_bw", eval = !xfun::is_windows()}
+## Load the base-pair coverage data for the regions of interest as an
+## RleList object with one element per chromosome
+bp_cov <- rtracklayer::import.bw(example_bw, which = bed, as = "RleList")
+
+## Base-pair coverage for the second region
+region_cov <- bp_cov[["chr10"]][GenomicRanges::start(bed)[2]:GenomicRanges::end(bed)[2]]
+region_cov
+
+## Its mean matches the one from get_coverage()
+round(mean(region_cov), 2)
+bw_cov$score[2]
+```
+
 ## BAM to junctions
 
 [Megadepth](https://github.com/ChristopherWilks/megadepth) provides utilities that might be of use for future work or that were developed for building `r Biocpkg('recount3')`. One of these features is the possibility to extract locally co-ocurring junctions from a BAM file as described in the [Megadepth documentation](https://github.com/ChristopherWilks/megadepth#megadepth-pathtobamfile---junctions). This feature works only for junctions for which a read or (read pair) has 2 or more junctions.
