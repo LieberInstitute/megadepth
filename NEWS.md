@@ -1,3 +1,13 @@
+# megadepth 1.25.11
+
+DOCUMENTATION
+
+* The documentation of `get_coverage()` and the vignette now explain that
+`megadepth` does not have a function for loading the base-pair coverage data
+from a BigWig file into R, and show how to do so with `rtracklayer::import.bw()`.
+This addresses <https://github.com/LieberInstitute/megadepth/issues/5> asked by
+@junjunlab.
+
 # megadepth 1.25.10
 
 SIGNIFICANT USER-VISIBLE CHANGES

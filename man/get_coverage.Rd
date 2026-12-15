@@ -41,6 +41,13 @@ using Megadepth for a given BigWig file.
 Note that the chromosome names (seqnames) in the BigWig file and the
 annotation file should use the same format. Otherwise, Megadepth will
 return 0 counts.
+
+\code{get_coverage()} does not load the base-pair coverage data from the BigWig
+file into R: it returns one summary value per annotation region. To load
+the base-pair coverage data into R, use \code{rtracklayer::import.bw()}, for
+example with the \code{which} argument set to your regions of interest and
+\code{as = "RleList"}. Note that \code{rtracklayer} does not support BigWig files on
+Windows.
 }
 \examples{
 

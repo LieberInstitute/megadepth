@@ -7,6 +7,13 @@
 #' annotation file should use the same format. Otherwise, Megadepth will
 #' return 0 counts.
 #'
+#' `get_coverage()` does not load the base-pair coverage data from the BigWig
+#' file into R: it returns one summary value per annotation region. To load
+#' the base-pair coverage data into R, use `rtracklayer::import.bw()`, for
+#' example with the `which` argument set to your regions of interest and
+#' `as = "RleList"`. Note that `rtracklayer` does not support BigWig files on
+#' Windows.
+#'
 #' @param bigwig_file A `character(1)` with the path to the input BigWig file.
 #' @param op A `character(1)` specifying the summarization operation to
 #' perform.
