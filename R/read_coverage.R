@@ -53,8 +53,14 @@ read_coverage <- function(tsv_file, verbose = TRUE) {
         suppressMessages(coverage <- read_coverage_table(tsv_file))
     }
 
-    ## Cast into a GRanges object
-    coverage <- GenomicRanges::GRanges(coverage)
+    ## Cast into a GRanges object. We use makeGRangesFromDataFrame() instead
+    ## of GRanges() to avoid using the data.frame to GRanges coercion method,
+    ## which other packages can replace. See
+    ## https://github.com/LieberInstitute/megadepth/issues/3 for details.
+    coverage <- GenomicRanges::makeGRangesFromDataFrame(
+        coverage,
+        keep.extra.columns = TRUE
+    )
 
     return(coverage)
 }
