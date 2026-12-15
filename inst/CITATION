@@ -27,9 +27,11 @@ c(
             as.person("Leonardo Collado-Torres"),
             as.person("Ben Langmead")
         ),
-        year = 2020,
-        journal = "bioRxiv",
-        doi = "https://doi.org/10.1101/2020.12.17.423317",
-        url = "https://www.biorxiv.org/content/10.1101/2020.12.17.423317v1"
+        year = 2021,
+        journal = "Bioinformatics",
+        volume = 37,
+        number = 18,
+        pages = "3014--3016",
+        doi = "10.1093/bioinformatics/btab152"
     )
 )

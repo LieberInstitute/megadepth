@@ -88,7 +88,8 @@ library("megadepth")
 
 ## Install Megadepth's pre-compiled binary on your system
 install_megadepth()
-#> It seems megadepth has been installed. Use force = TRUE to reinstall or upgrade.
+#> ℹ It seems Megadepth has been installed.
+#> ℹ Use `force = TRUE` to reinstall or upgrade.
 
 ## Next, we locate the example BigWig and annotation files
 example_bw <- system.file("tests", "test.bam.all.bw",
@@ -261,38 +262,40 @@ Please run this yourself to check for any updates on how to cite
 print(citation("megadepth"), bibtex = TRUE)
 #> To cite package 'megadepth' in publications use:
 #> 
-#>   Zhang D, Collado-Torres L (2023). _megadepth: BigWig and BAM related
+#>   Zhang D, Collado-Torres L (2026). _megadepth: BigWig and BAM related
 #>   utilities_. doi:10.18129/B9.bioc.megadepth
-#>   <https://doi.org/10.18129/B9.bioc.megadepth>,
+#>   <https://doi.org/10.18129/B9.bioc.megadepth>.
 #>   https://github.com/LieberInstitute/megadepth - R package version
-#>   1.11.0, <http://www.bioconductor.org/packages/megadepth>.
+#>   1.24.6, <http://www.bioconductor.org/packages/megadepth>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Manual{,
 #>     title = {megadepth: BigWig and BAM related utilities},
 #>     author = {David Zhang and Leonardo Collado-Torres},
-#>     year = {2023},
+#>     year = {2026},
 #>     url = {http://www.bioconductor.org/packages/megadepth},
-#>     note = {https://github.com/LieberInstitute/megadepth - R package version 1.11.0},
+#>     note = {https://github.com/LieberInstitute/megadepth - R package version 1.24.6},
 #>     doi = {10.18129/B9.bioc.megadepth},
 #>   }
 #> 
 #>   Wilks C, Ahmed O, Baker DN, Zhang D, Collado-Torres L, Langmead B
-#>   (2020). "Megadepth: efficient coverage quantification for BigWigs and
-#>   BAMs." _bioRxiv_. doi:10.1101/2020.12.17.423317
-#>   <https://doi.org/10.1101/2020.12.17.423317>,
-#>   <https://www.biorxiv.org/content/10.1101/2020.12.17.423317v1>.
+#>   (2021). "Megadepth: efficient coverage quantification for BigWigs and
+#>   BAMs." _Bioinformatics_, *37*(18), 3014-3016.
+#>   doi:10.1093/bioinformatics/btab152
+#>   <https://doi.org/10.1093/bioinformatics/btab152>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Article{,
 #>     title = {Megadepth: efficient coverage quantification for BigWigs and BAMs},
 #>     author = {Christopher Wilks and Omar Ahmed and Daniel N. Baker and David Zhang and Leonardo Collado-Torres and Ben Langmead},
-#>     year = {2020},
-#>     journal = {bioRxiv},
-#>     doi = {https://doi.org/10.1101/2020.12.17.423317},
-#>     url = {https://www.biorxiv.org/content/10.1101/2020.12.17.423317v1},
+#>     year = {2021},
+#>     journal = {Bioinformatics},
+#>     volume = {37},
+#>     number = {18},
+#>     pages = {3014--3016},
+#>     doi = {10.1093/bioinformatics/btab152},
 #>   }
 ```
 
@@ -317,13 +320,12 @@ By contributing to this project, you agree to abide by its terms.
   *[rcmdcheck](https://CRAN.R-project.org/package=rcmdcheck)* customized
   to use [Bioconductor’s docker
   containers](https://www.bioconductor.org/help/docker/) and
-  *[BiocCheck](https://bioconductor.org/packages/3.17/BiocCheck)*.
+  *[BiocCheck](https://bioconductor.org/packages/3.24/BiocCheck)*.
 - Code coverage assessment is possible thanks to
   [codecov](https://codecov.io/gh) and
   *[covr](https://CRAN.R-project.org/package=covr)*.
-- The [documentation
-  website](https://research.libd.org/megadepth/) is automatically
-  updated thanks to
+- The [documentation website](https://research.libd.org/megadepth/) is
+  automatically updated thanks to
   *[pkgdown](https://CRAN.R-project.org/package=pkgdown)*.
 - The code is styled automatically thanks to
   *[styler](https://CRAN.R-project.org/package=styler)*.
@@ -334,38 +336,38 @@ By contributing to this project, you agree to abide by its terms.
 For more details, check the `dev` directory.
 
 This package was developed using
-*[biocthis](https://bioconductor.org/packages/3.17/biocthis)*.
+*[biocthis](https://bioconductor.org/packages/3.24/biocthis)*.
 
 ## `ReCount` project
 
 The **main documentation website** for all the `recount3`-related
 projects is available at
-[**recount.bio**](https://LieberInstitute/github.io/recount3-docs).
+[**recount.bio**](https://LieberInstitute.github.io/recount3-docs).
 Please check that website for more information about how this
 R/Bioconductor package and other tools are related to each other.
 
 ## Teams involved
 
-*[megadepth](https://bioconductor.org/packages/3.17/megadepth)* was made
+*[megadepth](https://bioconductor.org/packages/3.24/megadepth)* was made
 possible to [David Zhang](https://twitter.com/dyzhang32), the author of
-*[dasper](https://bioconductor.org/packages/3.17/dasper)*, and a member
-of the [Mina Ryten](https://snca.atica.um.es/)’s lab at UCL.
+*[dasper](https://bioconductor.org/packages/3.24/dasper)*, and a member
+of the [Mina Ryten](https://rytenlab.com/)’s lab at UCL.
 
 The `ReCount` family involves the following teams:
 
-- [Ben Langmead’s lab](http://www.langmead-lab.org/) at JHU Computer
+- [Ben Langmead’s lab](https://www.langmead-lab.org/) at JHU Computer
   Science
 - [Kasper Daniel Hansen’s lab](https://www.hansenlab.org/) at JHBSPH
   Biostatistics Department
 - [Leonardo Collado-Torres](http://lcolladotor.github.io/) and
   [Andrew E. Jaffe](http://aejaffe.com/) from
   [LIBD](https://www.libd.org/)
-- [Abhinav Nellore’s lab](http://nellore.bio/) at OHSU
+- [Abhinav Nellore](https://github.com/nellore)
 - [Jeff Leek’s lab](http://jtleek.com/) at JHBSPH Biostatistics
   Deparment
 - Data hosted by [SciServer from IDIES at
   JHU](https://www.sciserver.org/)
 
-|                                                                                                                                                                               |                                                                                                              |                                                                                                                                                                         |                                                                                                                                                   |
-|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| <a href="http://www.langmead-lab.org/"><img src="http://www.langmead-lab.org/wp-content/uploads/2014/01/Screen-Shot-2014-02-02-at-5.20.13-PM-1024x199.png" width="250px"></a> | <a href="https://www.libd.org/"><img src="http://lcolladotor.github.io/img/LIBD_logo.jpg" width="250px"></a> | <a href="http://nellore.bio/"><img src="https://seekvectorlogo.net/wp-content/uploads/2018/08/oregon-health-science-university-ohsu-vector-logo.png" width="250px"></a> | <a href="https://www.sciserver.org/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="250px"></a> |
+|  |  |  |
+|----|----|----|
+| <a href="https://www.langmead-lab.org/"><img src="https://raw.githubusercontent.com/LieberInstitute/recount3-docs/master/logos/hopkins.png" width="250px"></a> | <a href="https://www.libd.org/"><img src="http://lcolladotor.github.io/img/LIBD_logo.jpg" width="250px"></a> | <a href="https://www.sciserver.org/"><img src="https://skyserver.sdss.org/dr14/en/images/sciserver_logo_inverted_vertical.png" width="250px"></a> |
