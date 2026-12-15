@@ -1,6 +1,6 @@
 Package: megadepth
 Title: megadepth: BigWig and BAM related utilities
-Version: 1.25.1
+Version: 1.25.2
 Date: 2026-12-15
 Authors@R: 
     c(
@@ -48,6 +48,8 @@ Suggests:
 SystemRequirements: megadepth (<https://github.com/ChristopherWilks/megadepth>)
 VignetteBuilder: knitr
 Imports: 
+    cli (>= 3.6.0),
+    rlang (>= 1.0.0),
     xfun,
     utils,
     fs,

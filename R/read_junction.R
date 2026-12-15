@@ -66,7 +66,11 @@ read_junction_table <- function(tsv_file) {
 
         col_types <- c("ciidcciciidcci")
     } else {
-        stop('tsv_file must have the extension "all_jxs.tsv" or "jxs.tsv"')
+        cli::cli_abort(c(
+            "{.arg tsv_file} must have the extension {.file all_jxs.tsv} or
+            {.file jxs.tsv}.",
+            "x" = "You supplied {.file {tsv_file}}."
+        ))
     }
 
     # load in the junctions
@@ -143,10 +147,10 @@ process_junction_table <- function(all_jxs) {
     colnames_act <- colnames(all_jxs)
 
     if (!identical(colnames_exp, colnames_act)) {
-        stop(paste(
-            "all_jxs argument should have colnames:",
-            paste(colnames_exp, collapse = ", "),
-            "\nHave junctions from a jxs.tsv been used instead of a all_jxs.tsv?"
+        cli::cli_abort(c(
+            "{.arg all_jxs} should have the columns {.val {colnames_exp}}.",
+            "i" = "Have junctions from a {.file jxs.tsv} file been used
+            instead of an {.file all_jxs.tsv} file?"
         ))
     }
 

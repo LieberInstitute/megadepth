@@ -1,3 +1,12 @@
+# megadepth 1.25.2
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `megadepth` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style. Errors now say which function you
+called and what was wrong with your input. This follows
+<https://github.com/lcolladotor/biocthis/issues/47>.
+
 # megadepth 1.25.1
 
 MINOR IMPROVEMENTS

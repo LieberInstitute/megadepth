@@ -35,7 +35,7 @@ test_that("read_junction_table has correct output", {
 test_that("read_junction_table catches user input errors", {
     expect_error(
         read_junction_table(tsv_file = "no_correct_extension"),
-        'tsv_file must have the extension "all_jxs.tsv" or "jxs.tsv"'
+        "must have the extension"
     )
 })
 
@@ -132,7 +132,7 @@ test_that("process_junction_table catches user input errors", {
 
     expect_error(
         process_junction_table(jxs),
-        "all_jxs argument should have colnames"
+        "should have the columns"
     )
 })
 
