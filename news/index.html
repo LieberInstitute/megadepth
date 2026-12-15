@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">megadepth</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.11</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">1.25.12</span>
       </span>
     </div>
 
@@ -50,6 +50,13 @@
       <small>Source: <a href="https://github.com/LieberInstitute/megadepth/blob/devel/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.25.12" id="megadepth-12512">megadepth 1.25.12<a class="anchor" aria-label="anchor" href="#megadepth-12512"></a></h2>
+<p>BUG FIXES</p>
+<ul><li>Functions that run Megadepth no longer warn that Megadepth was found at two locations when one of them is the temporary copy that <code><a href="../reference/install_megadepth.html">install_megadepth()</a></code> downloads in non-interactive R sessions, such as when running <code>Rscript</code> or rendering an R Markdown document. This happened when Megadepth was also installed on the <code>PATH</code>. The temporary copy is still the one used.</li>
+<li>
+<code><a href="../reference/install_megadepth.html">install_megadepth()</a></code> now makes the functions that run Megadepth look for it again. Before, they kept using the copy of Megadepth found the first time one of them ran in the R session, so a copy downloaded later with <code>install_megadepth(force = TRUE)</code> was not used until R was restarted.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="1.25.11" id="megadepth-12511">megadepth 1.25.11<a class="anchor" aria-label="anchor" href="#megadepth-12511"></a></h2>
 <p>DOCUMENTATION</p>
