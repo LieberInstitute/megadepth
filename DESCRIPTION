@@ -1,7 +1,7 @@
 Package: megadepth
 Title: megadepth: BigWig and BAM related utilities
-Version: 1.24.0
-Date: 2021-08-05
+Version: 1.24.1
+Date: 2026-12-15
 Authors@R: 
     c(
     person(
@@ -24,8 +24,9 @@ Description: This package provides an R interface to Megadepth by Christopher
     files. Megadepth was used to create the raw files provided by
     https://bioconductor.org/packages/recount3.
 License: Artistic-2.0
-URL: https://github.com/LieberInstitute/megadepth
-BugReports: https://support.bioconductor.org/t/megadepth
+URL: https://github.com/LieberInstitute/megadepth,
+    https://research.libd.org/megadepth/
+BugReports: https://support.bioconductor.org/tag/megadepth
 biocViews: Software, Coverage, DataImport, Transcriptomics, RNASeq,
     Preprocessing
 Encoding: UTF-8
@@ -47,6 +48,8 @@ Suggests:
 SystemRequirements: megadepth (<https://github.com/ChristopherWilks/megadepth>)
 VignetteBuilder: knitr
 Imports: 
+    cli (>= 3.6.0),
+    rlang (>= 1.0.0),
     xfun,
     utils,
     fs,

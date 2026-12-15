@@ -1,3 +1,34 @@
+# megadepth 1.24.1
+
+* This release version now has the same code as the development version
+1.25.2, with the changes listed below for versions 1.25.1 to 1.25.2.
+
+# megadepth 1.25.2
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `megadepth` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style. Errors now say which function you
+called and what was wrong with your input. This follows
+<https://github.com/lcolladotor/biocthis/issues/47>.
+
+# megadepth 1.25.1
+
+MINOR IMPROVEMENTS
+
+* Updated the GitHub Actions workflow with `biocthis::use_bioc_github_action()`
+from `biocthis` version 1.25.24, keeping the lines specific to `megadepth`.
+* Added the R-universe GitHub Actions workflow with
+`biocthis::use_bioc_runiverse_action()`. It runs the same build, check, and
+`BiocCheck` steps that R-universe runs for Bioconductor packages. The `README`
+now has two R-universe badges: one for the Bioconductor R-universe checks at
+<https://bioc.r-universe.dev/megadepth> and one for the results of this workflow.
+* The `URL` field of `DESCRIPTION` and the new `_pkgdown.yml` now include the
+URL of the documentation website, <https://research.libd.org/megadepth/>, as
+`pkgdown::check_pkgdown()` requires. `BugReports` and the links to the
+Bioconductor support site now use the
+`https://support.bioconductor.org/tag/megadepth` format.
+
 # megadepth 1.3.3
 
 SIGNIFICANT USER-VISIBLE CHANGES

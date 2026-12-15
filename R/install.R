@@ -47,13 +47,16 @@
 #' install_megadepth()
 install_megadepth <- function(version = "latest", force = FALSE) {
     if (Sys.which("megadepth") != "" && !force) {
-        message("It seems megadepth has been installed. Use force = TRUE to reinstall or upgrade.")
+        cli::cli_inform(c(
+            "i" = "It seems Megadepth has been installed.",
+            "i" = "Use {.code force = TRUE} to reinstall or upgrade."
+        ))
         return(invisible())
     }
 
     if (version == "latest") {
         version <- megadepth_latest()
-        message("The latest megadepth version is ", version)
+        cli::cli_inform(c("i" = "The latest Megadepth version is {version}."))
     }
 
     base <- sprintf(
@@ -87,11 +90,10 @@ install_megadepth <- function(version = "latest", force = FALSE) {
     if (interactive()) {
         install_megadepth_bin(exec)
     } else {
-        message(
-            "This is not an interactive session, ",
-            "therefore megadepth has been installed temporarily to \n",
-            exec
-        )
+        cli::cli_inform(c(
+            "i" = "This is not an interactive session, so Megadepth has been
+            installed temporarily to {.file {exec}}."
+        ))
     }
 }
 
@@ -104,18 +106,17 @@ megadepth_latest <- function() {
     return(version)
 }
 
-install_megadepth_bin <- function(exec) {
+install_megadepth_bin <- function(exec, call = rlang::caller_env()) {
     success <- FALSE
     dirs <- bin_paths()
 
-    message(
-        "megadepth will be be installed at ",
-        "one of the following directories.\n",
-        "Directories will be tried in sequential order until megadepth is succesffuly installed, ",
-        "or no directories remain:\n",
-        paste(dirs, collapse = ", "),
-        "\nWould you like to proceed?"
-    )
+    cli::cli_inform(c(
+        "Megadepth will be installed at one of the following directories:
+        {.file {dirs}}.",
+        "i" = "Directories will be tried in order until Megadepth is
+        successfully installed, or no directories remain.",
+        "Would you like to proceed?"
+    ))
 
     do_it <- utils::menu(c("Yes", "No")) == 1
 
@@ -131,12 +132,15 @@ install_megadepth_bin <- function(exec) {
         }
     }
     if (!success) {
-        stop(
-            "Unable to install megadepth to any of these dirs: ",
-            paste(dirs, collapse = ", ")
+        cli::cli_abort(
+            "Unable to install Megadepth to any of these directories:
+            {.file {dirs}}.",
+            call = call
         )
     }
-    message("megadepth has been installed to ", normalizePath(destdir))
+    cli::cli_inform(c(
+        "v" = "Megadepth has been installed to {.file {normalizePath(destdir)}}."
+    ))
 }
 
 # obtain possible locations of the megadepth executable
@@ -183,21 +187,20 @@ find_exec <- function(cmd, dir, info = "") {
     path2 <- Sys.which(cmd)
     if (path == "" || xfun::same_path(path, path2)) {
         if (path2 == "") {
-            stop(cmd, " not found. ", info, call. = FALSE)
+            ## 'info' is an optional hint formatted with cli
+            cli::cli_abort(
+                c("{.code {cmd}} not found.", "i" = info),
+                call = NULL
+            )
         }
         return(cmd) # do not use the full path of the command
     } else {
         if (path2 != "") {
-            warning(
-                "Found ",
-                cmd,
-                ' at "',
-                path,
-                '" and "',
-                path2,
-                '". The former will be used. ',
-                "If you don't need both copies, you may delete/uninstall one."
-            )
+            cli::cli_warn(c(
+                "Found {.code {cmd}} at {.file {path}} and {.file {path2}}.",
+                "i" = "The former will be used. If you don't need both copies,
+                you may delete or uninstall one."
+            ))
         }
     }
     normalizePath(path)
@@ -210,7 +213,7 @@ find_megadepth <- local({
             path <<- find_exec(
                 cmd = "megadepth",
                 dir = "Megadepth",
-                info = "You can install it via megadepth::install_megadepth()"
+                info = "You can install it with {.fn megadepth::install_megadepth}."
             )
         }
         path

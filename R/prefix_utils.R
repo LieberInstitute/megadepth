@@ -17,15 +17,15 @@ prefix_files <- function(prefix) {
 }
 
 ## Helper function for checking if the files exist already
-prefix_exists <- function(prefix, expected_ext) {
+prefix_exists <- function(prefix, expected_ext,
+        call = rlang::caller_env()) {
     expected_files <- paste0(prefix, ".", expected_ext)
     files_present <- file.exists(expected_files)
     if (any(files_present)) {
-        stop(
-            "The following files already exist.\n",
-            "Use overwrite = TRUE to replace them. Existing file(s):\n",
-            paste(expected_files[files_present], collapse = "\n"),
-            call. = FALSE
-        )
+        existing <- expected_files[files_present]
+        cli::cli_abort(c(
+            "The following files already exist: {.file {existing}}.",
+            "i" = "Use {.code overwrite = TRUE} to replace them."
+        ), call = call)
     }
 }

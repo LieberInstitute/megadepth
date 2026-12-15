@@ -61,13 +61,13 @@ bam_to_bigwig <- function(
         double_count = FALSE,
         overwrite = FALSE) {
     if (xfun::is_windows()) {
-        warning(
-            "Megadepth currently does not support creating bigWig files on ",
-            "Windows. This function will still try to run the code, as a ",
-            "newer version of Megadepth might support this feature. Please ",
-            "let us know if code works for you on Windows! Thanks!",
-            call. = FALSE
-        )
+        cli::cli_warn(c(
+            "Megadepth currently does not support creating bigWig files on Windows.",
+            "i" = "This function will still try to run the code, as a newer
+            version of Megadepth might support this feature.",
+            "i" = "Please let us know if the code works for you on Windows!
+            Thanks!"
+        ))
     }
 
     ## Hm.. the unique.tsv file is empty with the current example data
