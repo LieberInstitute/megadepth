@@ -1,6 +1,6 @@
 Package: megadepth
 Title: megadepth: BigWig and BAM related utilities
-Version: 1.25.6
+Version: 1.25.7
 Date: 2026-12-15
 Authors@R: 
     c(
@@ -15,7 +15,9 @@ Authors@R:
         role = c("aut"),
         email = "david.zhang.12@ucl.ac.uk",
         comment = c(ORCID = "0000-0003-2382-8460")
-    ))
+    ),
+    person("Nicholas", "Eagles", role = "ctb",
+    email = "nickeagles77@gmail.com", comment = c(ORCID = "0000-0002-9808-5254")))
 Description: This package provides an R interface to Megadepth by Christopher
     Wilks available at https://github.com/ChristopherWilks/megadepth. It is
     particularly useful for computing the coverage of a set of genomic regions
