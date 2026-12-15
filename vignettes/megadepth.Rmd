@@ -157,7 +157,7 @@ bw_cov <- get_coverage(
 bw_cov
 ```
 
-`get_coverage()` returns an object that is familiar to `r Biocpkg("GenomicRanges")` users, that is, a `GRanges` object that can be used with other Bioconductor software packages `r Citep(bib[["bioconductor2015"]])`.
+`get_coverage()` returns an object that is familiar to `r Biocpkg("GenomicRanges")` users, that is, a `GRanges` object that can be used with other Bioconductor software packages `r Citep(bib[["bioconductor2015"]])`. Like BED files, [Megadepth](https://github.com/ChristopherWilks/megadepth) uses 0-based start positions, which `get_coverage()` converts to the 1-based start positions used in R. That is, `get_coverage()` returns the same ranges as the ones you get by importing the BED file with `rtracklayer::import()`.
 
 While it runs, [Megadepth](https://github.com/ChristopherWilks/megadepth) prints some progress messages. These come from the Megadepth program and not from R, so `suppressMessages()` does not hide them. Instead, use `verbose = FALSE` with `get_coverage()`, `bam_to_bigwig()`, or `bam_to_junctions()` to hide them.
 
