@@ -11,20 +11,30 @@ export(read_coverage)
 export(read_coverage_table)
 export(read_junction_table)
 importFrom(GenomicRanges,GRanges)
-importFrom(cmdfun,cmd_args_dots)
-importFrom(cmdfun,cmd_list_interp)
-importFrom(cmdfun,cmd_list_to_flags)
-importFrom(dplyr,arrange)
-importFrom(dplyr,group_by)
-importFrom(dplyr,mutate)
-importFrom(dplyr,select)
-importFrom(dplyr,summarise)
+importFrom(cmdfun,
+  cmd_args_dots,
+  cmd_list_interp,
+  cmd_list_to_flags
+)
+importFrom(dplyr,
+  arrange,
+  group_by,
+  mutate,
+  select,
+  summarise
+)
 importFrom(fs,dir_exists)
 importFrom(magrittr,"%>%")
-importFrom(readr,cols)
-importFrom(readr,read_delim)
-importFrom(utils,download.file)
-importFrom(utils,file_test)
-importFrom(xfun,is_macos)
-importFrom(xfun,is_windows)
-importFrom(xfun,same_path)
+importFrom(readr,
+  cols,
+  read_delim
+)
+importFrom(utils,
+  download.file,
+  file_test
+)
+importFrom(xfun,
+  is_macos,
+  is_windows,
+  same_path
+)

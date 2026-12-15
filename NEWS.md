@@ -1,3 +1,10 @@
+# megadepth 1.24.5
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* Added Nicholas J. Eagles (@Nick-Eagles) as a contributor (`ctb`). Nick
+helps maintain `megadepth`.
+
 # megadepth 1.24.4
 
 BUG FIXES

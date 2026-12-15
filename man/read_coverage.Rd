@@ -65,7 +65,7 @@ GenomicRanges::coverage(bw_cov_manual)
 read_coverage_table(tsv_file)
 }
 \seealso{
-Other Coverage functions: 
-\code{\link{get_coverage}()}
+Other Coverage functions:
+\code{\link[=get_coverage]{get_coverage()}}
 }
 \concept{Coverage functions}
