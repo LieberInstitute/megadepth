@@ -1,3 +1,12 @@
+# megadepth 1.24.4
+
+BUG FIXES
+
+* The vignette no longer compares `get_coverage()` against
+`derfinder::getRegionCoverage()` on Windows, since `rtracklayer` does not
+support BigWig files on Windows. This fixes the vignette build failure on
+Windows: "UCSC library operation failed".
+
 # megadepth 1.24.3
 
 SIGNIFICANT USER-VISIBLE CHANGES

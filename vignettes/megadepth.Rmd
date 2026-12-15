@@ -229,9 +229,9 @@ bw_cov <- get_coverage(example_bw, op = "mean", annotation = annotation_file)
 bw_cov
 ```
 
-If you are familiar with `r Biocpkg("rtracklayer")`, you'll notice that the coverage summaries are basically the same to the one that can be generated with `rtracklayer::import.bw()`, which is what `r Biocpkg("derfinder")` uses internally.
+If you are familiar with `r Biocpkg("rtracklayer")`, you'll notice that the coverage summaries are basically the same to the one that can be generated with `rtracklayer::import.bw()`, which is what `r Biocpkg("derfinder")` uses internally. `r Biocpkg("rtracklayer")` does not support BigWig files on Windows, so this comparison is not run on Windows.
 
-```{r "rtracklayer_derfinder"}
+```{r "rtracklayer_derfinder", eval = !xfun::is_windows()}
 ## Checking with derfinder and rtracklayer
 bed <- rtracklayer::import(annotation_file)
 
