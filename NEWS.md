@@ -1,3 +1,16 @@
+# megadepth 1.25.8
+
+MINOR IMPROVEMENTS
+
+* `citation("megadepth")` now cites the published version of the Megadepth
+paper in _Bioinformatics_ (<https://doi.org/10.1093/bioinformatics/btab152>)
+instead of its bioRxiv pre-print.
+* Fixed broken images and links in the README and the vignette. The Langmead lab
+logo no longer exists, so they now use the Johns Hopkins logo. Abhinav Nellore
+is no longer at OHSU, so they now link to his GitHub profile and no longer show
+the OHSU logo.
+* Added a favicon to the documentation website.
+
 # megadepth 1.25.7
 
 SIGNIFICANT USER-VISIBLE CHANGES
