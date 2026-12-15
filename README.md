@@ -11,6 +11,8 @@ stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://
 status](http://www.bioconductor.org/shields/build/release/bioc/megadepth.svg)](https://bioconductor.org/checkResults/release/bioc-LATEST/megadepth)
 [![Bioc devel
 status](http://www.bioconductor.org/shields/build/devel/bioc/megadepth.svg)](https://bioconductor.org/checkResults/devel/bioc-LATEST/megadepth)
+[![R-universe
+checks](https://bioc.r-universe.dev/megadepth/badges/checks)](https://bioc.r-universe.dev/megadepth)
 [![Bioc downloads
 rank](https://bioconductor.org/shields/downloads/release/megadepth.svg)](http://bioconductor.org/packages/stats/bioc/megadepth/)
 [![Bioc
@@ -25,6 +27,7 @@ dependencies](https://bioconductor.org/shields/dependencies/release/megadepth.sv
 coverage](https://codecov.io/gh/LieberInstitute/megadepth/branch/devel/graph/badge.svg)](https://codecov.io/gh/LieberInstitute/megadepth?branch=devel)
 [![R build
 status](https://github.com/LieberInstitute/megadepth/actions/workflows/check-bioc.yml/badge.svg)](https://github.com/LieberInstitute/megadepth/actions/workflows/check-bioc.yml)
+[![r-universe](https://github.com/LieberInstitute/megadepth/actions/workflows/r-universe.yml/badge.svg)](https://github.com/LieberInstitute/megadepth/actions/workflows/r-universe.yml)
 [![GitHub
 issues](https://img.shields.io/github/issues/LieberInstitute/megadepth)](https://github.com/LieberInstitute/megadepth/issues)
 [![GitHub
