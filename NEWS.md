@@ -1,3 +1,13 @@
+# megadepth 1.24.2
+
+BUG FIXES
+
+* Fixed building the vignette and running the `get_coverage()` examples, which
+failed with the Bioconductor 3.24 packages. They compare the coverage from
+`get_coverage()` with the one from `derfinder::getRegionCoverage()`, and they
+used the `value` column of the base-pair coverage data. That column no longer
+has this name, so they now use the first column instead.
+
 # megadepth 1.24.1
 
 * This release version now has the same code as the development version
