@@ -1,3 +1,17 @@
+# megadepth 1.24.8
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `read_coverage()`, and thus `get_coverage()`, now converts the 0-based start
+positions from Megadepth to the 1-based start positions used in R and by
+`GRanges` objects. Before, the start positions were 1 base pair to the left of
+the original ones, as reported at
+<https://github.com/LieberInstitute/megadepth/issues/4> by @Mchicken1988. Now
+the ranges are the same as the ones from importing the BED file with
+`rtracklayer::import()`. This did not affect the coverage values, which
+Megadepth computes over the correct bases. `read_coverage_table()` still
+returns the 0-based start positions, like in BED files.
+
 # megadepth 1.24.7
 
 BUG FIXES

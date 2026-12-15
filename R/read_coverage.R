@@ -10,7 +10,12 @@
 #' reading the data.
 #'
 #' @return A [GRanges-class][GenomicRanges::GRanges-class] object with the
-#' coverage summarization across the annotation ranges.
+#' coverage summarization across the annotation ranges. Megadepth uses 0-based
+#' start positions, like BED files, which `read_coverage()` converts to the
+#' 1-based start positions used in R and by
+#' [GRanges-class][GenomicRanges::GRanges-class] objects. That is, the ranges
+#' are the same as the ones you get when you import the BED file of the
+#' annotation ranges with `rtracklayer::import()`.
 #' @export
 #' @family Coverage functions
 #' @importFrom GenomicRanges GRanges
@@ -57,9 +62,13 @@ read_coverage <- function(tsv_file, verbose = TRUE) {
     ## of GRanges() to avoid using the data.frame to GRanges coercion method,
     ## which other packages can replace. See
     ## https://github.com/LieberInstitute/megadepth/issues/3 for details.
+    ## Megadepth uses 0-based start positions like BED files, while GRanges
+    ## objects use 1-based start positions. See
+    ## https://github.com/LieberInstitute/megadepth/issues/4 for details.
     coverage <- GenomicRanges::makeGRangesFromDataFrame(
         coverage,
-        keep.extra.columns = TRUE
+        keep.extra.columns = TRUE,
+        starts.in.df.are.0based = TRUE
     )
 
     return(coverage)
@@ -70,6 +79,7 @@ read_coverage <- function(tsv_file, verbose = TRUE) {
 #' a table
 #'
 #' @return A `tibble::tibble()` with columns `chr`, `start`, `end` and `score`.
+#' Like in BED files, the `start` positions are 0-based.
 #' @export
 read_coverage_table <- function(tsv_file) {
     coverage <- readr::read_delim(

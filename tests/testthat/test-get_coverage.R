@@ -28,3 +28,21 @@ test_that("test bigwig2mean", {
         )
     )
 })
+
+test_that("get_coverage() uses 1-based start positions", {
+    bw_cov <- get_coverage(
+        pkg_file("tests", "test.bam.all.bw"),
+        op = "mean",
+        annotation = pkg_file("tests", "testbw2.bed"),
+        prefix = file.path(tempdir(), "bw2.mean.ranges")
+    )
+    ## Same ranges as the ones from rtracklayer, which converts the 0-based
+    ## start positions of the BED file to 1-based ones
+    bed <- rtracklayer::import(pkg_file("tests", "testbw2.bed"))
+    expect_equal(as.character(GenomicRanges::seqnames(bw_cov)),
+        as.character(GenomicRanges::seqnames(bed)))
+    expect_equal(IRanges::ranges(bw_cov), IRanges::ranges(bed))
+    ## The first BED line is chr10 0 10, which covers bases 1 to 10
+    expect_equal(GenomicRanges::start(bw_cov)[1], 1L)
+    expect_equal(GenomicRanges::end(bw_cov)[1], 10L)
+})

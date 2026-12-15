@@ -19,9 +19,15 @@ reading the data.}
 }
 \value{
 A \link[GenomicRanges:GRanges-class]{GRanges-class} object with the
-coverage summarization across the annotation ranges.
+coverage summarization across the annotation ranges. Megadepth uses 0-based
+start positions, like BED files, which \code{read_coverage()} converts to the
+1-based start positions used in R and by
+\link[GenomicRanges:GRanges-class]{GRanges-class} objects. That is, the ranges
+are the same as the ones you get when you import the BED file of the
+annotation ranges with \code{rtracklayer::import()}.
 
 A \code{tibble::tibble()} with columns \code{chr}, \code{start}, \code{end} and \code{score}.
+Like in BED files, the \code{start} positions are 0-based.
 }
 \description{
 Read an \verb{*annotation.tsv} file created by \code{get_coverage()} or manually by
