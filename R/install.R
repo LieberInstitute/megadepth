@@ -87,6 +87,9 @@ install_megadepth <- function(version = "latest", force = FALSE) {
         Sys.chmod(exec, "0755")
     }
 
+    ## Forget the path to Megadepth found before, so the new copy can be used
+    find_megadepth(reset = TRUE)
+
     if (interactive()) {
         install_megadepth_bin(exec)
     } else {
@@ -195,7 +198,11 @@ find_exec <- function(cmd, dir, info = "") {
         }
         return(cmd) # do not use the full path of the command
     } else {
-        if (path2 != "") {
+        ## Don't warn about the temporary copy that install_megadepth()
+        ## downloads in non-interactive sessions: it's used on purpose and it's
+        ## deleted when the R session ends.
+        is_temp <- xfun::same_path(dirname(path), tempdir())
+        if (path2 != "" && !is_temp) {
             cli::cli_warn(c(
                 "Found {.code {cmd}} at {.file {path}} and {.file {path2}}.",
                 "i" = "The former will be used. If you don't need both copies,
@@ -208,7 +215,11 @@ find_exec <- function(cmd, dir, info = "") {
 
 find_megadepth <- local({
     path <- NULL # cache the path to megadepth
-    function() {
+    function(reset = FALSE) {
+        if (reset) {
+            path <<- NULL
+            return(invisible())
+        }
         if (is.null(path)) {
             path <<- find_exec(
                 cmd = "megadepth",

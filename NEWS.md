@@ -1,3 +1,17 @@
+# megadepth 1.24.10
+
+BUG FIXES
+
+* Functions that run Megadepth no longer warn that Megadepth was found at two
+locations when one of them is the temporary copy that `install_megadepth()`
+downloads in non-interactive R sessions, such as when running `Rscript` or
+rendering an R Markdown document. This happened when Megadepth was also
+installed on the `PATH`. The temporary copy is still the one used.
+* `install_megadepth()` now makes the functions that run Megadepth look for it
+again. Before, they kept using the copy of Megadepth found the first time one
+of them ran in the R session, so a copy downloaded later with
+`install_megadepth(force = TRUE)` was not used until R was restarted.
+
 # megadepth 1.24.9
 
 DOCUMENTATION
