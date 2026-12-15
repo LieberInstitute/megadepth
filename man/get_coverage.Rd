@@ -94,7 +94,7 @@ if (!xfun::is_windows()) {
 }
 }
 \seealso{
-Other Coverage functions: 
-\code{\link{read_coverage}()}
+Other Coverage functions:
+\code{\link[=read_coverage]{read_coverage()}}
 }
 \concept{Coverage functions}

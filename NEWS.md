@@ -1,3 +1,12 @@
+# megadepth 1.25.5
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* Leonardo Collado-Torres (@lcolladotor) is now the maintainer of `megadepth`.
+Thank you David Zhang (@dzhang32) for creating and maintaining `megadepth`!
+* Updated the documentation with `devtools::document()` using `roxygen2`
+version 8.1.2.
+
 # megadepth 1.25.4
 
 NEW FEATURES
