@@ -1,3 +1,15 @@
+# megadepth 1.25.9
+
+BUG FIXES
+
+* `read_coverage()`, and thus `get_coverage()`, now builds its `GRanges` output
+with `GenomicRanges::makeGRangesFromDataFrame()` instead of
+`GenomicRanges::GRanges()`. This avoids the `data.frame` to `GRanges` coercion
+method, which other packages can replace with one that results in the error
+"seqnames required". This fixes
+<https://github.com/LieberInstitute/megadepth/issues/3> reported by
+@amitjavilaventura.
+
 # megadepth 1.25.8
 
 MINOR IMPROVEMENTS
